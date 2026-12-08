@@ -63,4 +63,5 @@ Notebook 03 và 04 cho kết quả trùng khớp giữa các lần chạy. Noteb
 
 ## Tài liệu tham khảo chính
 
-Hussain, Z. et al. *Joint AI-driven event prediction and longitudinal modeling in newly diagnosed and relapsed multiple myeloma*. npj Digital Medicine 7, 200 (2024). https://doi.org/10.1038/s41746-024-01189-3. Mã nguồn SCOPE gốc: https://github.com/clinicalml/SCOPE
+1. Nguyen, L. T. et al. *Outcomes of point-of-care manufactured CAR T cell therapy for B cell acute lymphoblastic leukemia and non-Hodgkin lymphoma in Vietnam*. Molecular Therapy – Oncology 34, 201156 (2026). https://doi.org/10.1016/j.omton.2026.201156. Đây là bài báo công bố kết quả điều trị của nhóm 16 bệnh nhân CAR-T tại Vinmec, nguồn dữ liệu của đồ án.
+2. Hussain, Z. et al. *Joint AI-driven event prediction and longitudinal modeling in newly diagnosed and relapsed multiple myeloma*. npj Digital Medicine 7, 200 (2024). https://doi.org/10.1038/s41746-024-01189-3. Mã nguồn SCOPE gốc: https://github.com/clinicalml/SCOPE
