@@ -1,0 +1,11 @@
+# Dữ liệu bệnh nhân và kết quả theo bệnh nhân: không đưa lên repo này
+data/
+results/
+report/
+
+# Môi trường và cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
