@@ -9,6 +9,8 @@ Mã nguồn của đồ án *Đồ án cơ sở trong Khoa học dữ liệu* (A
 - dự báo động học CAR-T và tế bào B sau D30 bằng mô hình theo ý tưởng SCOPE;
 - dự đoán đáp ứng tại D90 từ diễn biến đến D60 (SCOPE-Response).
 
+Cùng quy trình được chạy lại trên bộ dữ liệu công khai của Good và cộng sự (68 bệnh nhân LBCL điều trị axi-cel, Stanford Digital Repository) để kiểm chứng, kèm khoảng tin cậy bootstrap, kiểm định hoán vị có huấn luyện lại, đường cong học và phép thử học một nhóm kiểm tra nhóm kia.
+
 ## Dữ liệu
 
 Dữ liệu bệnh nhân thuộc Vinmec và **không được công khai**. Repo này chỉ chứa mã nguồn, không có dữ liệu và không có kết quả theo từng bệnh nhân. Các notebook chỉ chạy được khi có file dữ liệu gốc.
@@ -27,7 +29,26 @@ scripts/
   figstyle.py                        kiểu chữ chung cho hình (Latin Modern Roman)
   plot_confusion_normalized.py       ma trận nhầm lẫn theo tỷ lệ hàng
   plot_f1_bars.py                    biểu đồ cột F1 CRS và Macro F1
+analysis/
+  vinmec_data.py                     dựng bộ biến và chuỗi đo Vinmec từ file Excel gốc
+  run_vinmec_nested.py               bài 1: CRS, nested CV, kèm SHAP của Random Forest
+  run_vinmec_nested23.py             bài 2 và bài 3: dự báo nồng độ và dự đoán đáp ứng
+  run_vinmec_scope_resp.py           SCOPE làm bộ phân loại cho bài 3
+  c6_bosung.py                       SCOPE-CRS, Shapley chính xác, MAE trên đơn vị gốc
+  c6_hinh.py                         toàn bộ hình của chương kết quả Vinmec
+  c5_vidu.py                         in ra số liệu từng bước của một fold để đối chiếu
+  common.py                          mô hình, lưới siêu tham số, nhãn cho bộ Stanford
+  run_crosscohort.py                 học một nhóm, kiểm tra nhóm kia (phân loại)
+  run_cross_forecast.py              học một nhóm, kiểm tra nhóm kia (dự báo nồng độ)
+  run_scope_cross.py                 SCOPE ở phép thử chéo nhóm
+  run_shap.py                        SHAP cho bộ Stanford
+  fix_ci.py, fix_ci_prior.py         tính lại khoảng tin cậy bootstrap theo bệnh nhân
+  style.py                           màu, nét và nhãn dùng chung cho hình
 ```
+
+Thư mục `analysis/` là phần chạy lại và mở rộng sau khi có thêm bộ dữ liệu Stanford, viết dưới dạng script thay vì notebook. Đường dẫn trong các script là đường dẫn tương đối: dữ liệu gốc đặt ở `data/raw/`, kết quả ghi vào `results/`, hình ghi vào `figures/`.
+
+Chưa đưa lên repo phần sinh kết quả nested CV, kiểm định hoán vị và đường cong học của bộ Stanford; các bảng trong báo cáo lấy từ kết quả đã lưu của những lần chạy đó.
 
 ## Cách chạy
 
@@ -55,9 +76,10 @@ python scripts/plot_f1_bars.py
 ## Cấu hình đánh giá
 
 - Nested cross-validation theo bệnh nhân.
-- Vòng ngoài: stratified 3-fold, lặp 10 lần. Vòng trong: stratified 2-fold.
+- Vinmec: vòng ngoài stratified 3-fold, vòng trong 2-fold. Stanford: 5-fold và 3-fold. Cả hai lặp 10 lần.
 - Chọn cấu hình bằng Brier có trọng số lớp. Ngưỡng phân loại 0,5.
-- Chỉ số được tính trên 160 dự đoán ngoài mẫu gộp lại (16 bệnh nhân × 10 lần lặp).
+- Chỉ số tính trên toàn bộ dự đoán ngoài mẫu gộp lại (Vinmec: 16 bệnh nhân × 10 lần lặp).
+- Khoảng tin cậy 95% của ROC-AUC: bootstrap 2000 lần, rút lại danh sách bệnh nhân có hoàn lại và giữ nguyên tỷ lệ hai lớp; mỗi bệnh nhân được rút mang theo toàn bộ dự đoán của mình qua 10 lần lặp.
 
 Notebook 03 và 04 cho kết quả trùng khớp giữa các lần chạy. Notebook 05 và 06 dùng PyTorch, nên từng dự báo có thể lệch nhỏ giữa các máy do làm tròn số thực. Với notebook 05, độ lệch giữa Windows và Linux là vài phần trăm ở từng dự báo, còn các chỉ số tổng hợp và kết luận không đổi.
 
@@ -65,3 +87,4 @@ Notebook 03 và 04 cho kết quả trùng khớp giữa các lần chạy. Noteb
 
 1. Nguyen, L. T. et al. *Outcomes of point-of-care manufactured CAR T cell therapy for B cell acute lymphoblastic leukemia and non-Hodgkin lymphoma in Vietnam*. Molecular Therapy – Oncology 34, 201156 (2026). https://doi.org/10.1016/j.omton.2026.201156. Đây là bài báo công bố kết quả điều trị của nhóm 16 bệnh nhân CAR-T tại Vinmec, nguồn dữ liệu của đồ án.
 2. Hussain, Z. et al. *Joint AI-driven event prediction and longitudinal modeling in newly diagnosed and relapsed multiple myeloma*. npj Digital Medicine 7, 200 (2024). https://doi.org/10.1038/s41746-024-01189-3. Mã nguồn SCOPE gốc: https://github.com/clinicalml/SCOPE
+3. Good, Z. et al. *Post-infusion CAR T_Reg cells identify patients resistant to CD19-CAR therapy*. Nature Medicine 28, 1860–1871 (2022). https://doi.org/10.1038/s41591-022-01960-7. Bộ dữ liệu công khai dùng để kiểm chứng: https://purl.stanford.edu/qb215vz6111
