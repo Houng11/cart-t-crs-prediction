@@ -32,35 +32,21 @@ Hai bộ khác nhau về bệnh, về sản phẩm CAR-T và về lịch đo, n�
 ## Cấu trúc
 
 ```
-notebooks/
-  01_data_cleaning.ipynb             gộp 4 sheet Excel, làm sạch, chuyển sang dạng dài
-  02_exploratory_data_analysis.ipynb phân tích khám phá
-  03_crs_prediction.ipynb            4 mô hình phân loại CRS, nested CV
-  04_shap_explanation.ipynb          giải thích mô hình bằng SHAP
-  05_scope.ipynb                     SCOPE: dự báo CAR-T, tế bào B sau D30 và dự đoán CRS
-  06_scope_response.ipynb            SCOPE-Response: dự đoán đáp ứng tại D90
-scripts/
-  figstyle.py                        kiểu chữ chung cho hình (Latin Modern Roman)
-  plot_confusion_normalized.py       ma trận nhầm lẫn theo tỷ lệ hàng
-  plot_f1_bars.py                    biểu đồ cột F1 CRS và Macro F1
-analysis/
-  vinmec_data.py                     dựng bộ biến và chuỗi đo Vinmec từ file Excel gốc
-  run_vinmec_nested.py               bài 1: CRS, nested CV, kèm SHAP của Random Forest
-  run_vinmec_nested23.py             bài 2 và bài 3: dự báo nồng độ và dự đoán đáp ứng
-  run_vinmec_scope_resp.py           SCOPE làm bộ phân loại cho bài 3
-  c6_bosung.py                       SCOPE-CRS, Shapley chính xác, MAE trên đơn vị gốc
-  c6_hinh.py                         toàn bộ hình của chương kết quả Vinmec
-  c5_vidu.py                         in ra số liệu từng bước của một fold để đối chiếu
-  common.py                          mô hình, lưới siêu tham số, nhãn cho bộ Stanford
-  run_crosscohort.py                 học một nhóm, kiểm tra nhóm kia (phân loại)
-  run_cross_forecast.py              học một nhóm, kiểm tra nhóm kia (dự báo nồng độ)
-  run_scope_cross.py                 SCOPE ở phép thử chéo nhóm
-  run_shap.py                        SHAP cho bộ Stanford
-  fix_ci.py, fix_ci_prior.py         tính lại khoảng tin cậy bootstrap theo bệnh nhân
-  style.py                           màu, nét và nhãn dùng chung cho hình
+notebooks/   01 → 06, chạy theo thứ tự: làm sạch dữ liệu, phân tích khám phá,
+             dự đoán CRS, giải thích bằng SHAP, SCOPE và SCOPE-Response
+
+analysis/    phần chạy lại sau khi có thêm bộ dữ liệu Stanford
+  vinmec_data.py          dựng bộ biến và chuỗi đo Vinmec từ file Excel gốc
+  run_vinmec_nested.py    bài 1: CRS, nested CV, kèm SHAP
+  run_vinmec_nested23.py  bài 2 và bài 3: dự báo nồng độ và dự đoán đáp ứng
+  common.py               mô hình, lưới siêu tham số và nhãn cho bộ Stanford
+  run_crosscohort.py      học một nhóm, kiểm tra nhóm kia
+  run_shap.py             SHAP cho bộ Stanford
+
+scripts/     vẽ lại hình từ các bảng kết quả đã lưu
 ```
 
-Thư mục `analysis/` là phần chạy lại và mở rộng sau khi có thêm bộ dữ liệu Stanford, viết dưới dạng script thay vì notebook. Đường dẫn trong các script là đường dẫn tương đối: dữ liệu gốc đặt ở `data/raw/`, kết quả ghi vào `results/`, hình ghi vào `figures/`.
+Các file còn lại trong `analysis/` lo phần hình vẽ, khoảng tin cậy bootstrap và các nhánh phụ của SCOPE. Đường dẫn trong các script là đường dẫn tương đối: dữ liệu gốc đặt ở `data/raw/`, kết quả ghi vào `results/`, hình ghi vào `figures/`.
 
 Chưa đưa lên repo phần sinh kết quả nested CV, kiểm định hoán vị và đường cong học của bộ Stanford; các bảng trong báo cáo lấy từ kết quả đã lưu của những lần chạy đó.
 
