@@ -1,6 +1,6 @@
 # Data-driven analysis and AI prediction for CAR-T cell therapy
 
-Mã nguồn của đồ án *Đồ án cơ sở trong Khoa học dữ liệu* (AS3183, Trường Đại học Bách khoa – ĐHQG-HCM, học kỳ 261).
+Mã nguồn của đồ án *Đồ án cơ sở trong Khoa học dữ liệu* (AS3183, Trường Đại học Bách khoa – ĐHQG-HCM, HK261).
 
 Đồ án dùng dữ liệu 16 bệnh nhân điều trị CAR-T tại Vinmec để thực hiện các bài toán sau:
 
