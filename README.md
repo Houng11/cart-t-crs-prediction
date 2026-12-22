@@ -13,7 +13,21 @@ Cùng quy trình được chạy lại trên bộ dữ liệu công khai của G
 
 ## Dữ liệu
 
-Dữ liệu bệnh nhân thuộc Vinmec và **không được công khai**. Repo này chỉ chứa mã nguồn, không có dữ liệu và không có kết quả theo từng bệnh nhân. Các notebook chỉ chạy được khi có file dữ liệu gốc.
+Đồ án dùng hai bộ dữ liệu cho hai mục đích khác nhau. Repo này **không chứa bộ nào trong hai bộ đó**, cũng không chứa kết quả theo từng bệnh nhân; chỉ có mã nguồn.
+
+### Bộ Vinmec — dữ liệu chính của đồ án
+
+16 bệnh nhân ALL và NHL điều trị CAR-T tại Vinmec, có thông tin nền trước truyền và chuỗi đo CAR-T cùng tế bào B từ D0 đến D180. Đây là bộ dữ liệu mà cả ba bài toán của đồ án được xây dựng trên đó.
+
+Dữ liệu thuộc Vinmec và **không được công khai**. Không có file này thì không chạy được `notebooks/` và các script Vinmec trong `analysis/`. Nếu có, đặt file Excel gốc vào `data/raw/`.
+
+### Bộ Stanford — dùng để kiểm chứng
+
+68 bệnh nhân u lympho tế bào B lớn điều trị axicabtagene ciloleucel, chia sẵn thành hai nhóm theo thời gian điều trị (discovery 32 người, validation 36 người). Bộ này **công khai**, tải tại https://purl.stanford.edu/qb215vz6111, kèm bài báo của Good và cộng sự.
+
+Mục đích của bộ này không phải để có kết quả tốt hơn, mà để trả lời một câu hỏi mà 16 bệnh nhân không trả lời được: chạy đúng quy trình ấy trên cỡ mẫu lớn hơn gấp bốn lần thì kết luận nào còn đứng vững. Vì hai nhóm được thu ở hai giai đoạn khác nhau, bộ này còn cho phép huấn luyện trọn vẹn trên một nhóm rồi mở nhóm kia đúng một lần, phép thử mà dữ liệu Vinmec không làm được.
+
+Hai bộ khác nhau về bệnh, về sản phẩm CAR-T và về lịch đo, nên chỉ **đối chiếu** với nhau chứ không gộp chung. Bộ Stanford cũng không theo dõi tế bào B, nên bài dự báo nồng độ ở đó chỉ dự báo CAR-T.
 
 ## Cấu trúc
 
